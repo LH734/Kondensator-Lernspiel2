@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tag 2 – Ingenieurbüro für Kondensatortechnik</title>
+<style>
+:root {
+  --blue-900: #1e3a5f;
+  --blue-700: #2c5f8a;
+  --blue-500: #3b82f6;
+  --blue-100: #dbeafe;
+  --blue-50: #eff6ff;
+  --green-600: #16a34a;
+  --green-100: #dcfce7;
+  --red-600: #dc2626;
+  --red-100: #fee2e2;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-400: #94a3b8;
+  --gray-600: #475569;
+  --gray-800: #1e293b;
+  --radius: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #f0f4f8 0%, #e0e8f0 100%);
+  color: var(--gray-800);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+#startScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 40px 20px;
+}
+#startScreen h1 {
+  font-size: 2em;
+  color: var(--blue-900);
+  margin-bottom: 8px;
+}
+#startScreen .subtitle {
+  font-size: 1.1em;
+  color: var(--gray-600);
+  margin-bottom: 32px;
+}
+.start-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px 40px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  max-width: 560px;
+  width: 100%;
+}
+.start-card p {
+  font-size: 1.05em;
+  color: var(--gray-600);
+  margin-bottom: 24px;
+  text-align: left;
+  line-height: 1.7;
+}
+.expert-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  cursor: pointer;
+  text-align: left;
+}
+.expert-toggle input { width: 18px; height: 18px; cursor: pointer; }
+.expert-toggle .et-text strong { color: var(--blue-700); }
+.expert-toggle .et-text span { display: block; font-size: 0.88em; color: var(--gray-600); }
+.btn {
+  display: inline-block;
+  padding: 14px 40px;
+  font-size: 1.1em;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--blue-500); color: white; }
+.btn-primary:hover { background: var(--blue-700); }
+.btn-primary:disabled { background: var(--gray-400); cursor: not-allowed; transform: none; }
+.progress-bar-wrap {
+  background: white;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.progress-label {
+  font-weight: 600;
+  color: var(--blue-700);
+  white-space: nowrap;
+  font-size: 0.95em;
+}
+.progress-track {
+  flex: 1;
+  height: 10px;
+  background: var(--gray-200);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--blue-500);
+  border-radius: 5px;
+  transition: width 0.4s ease;
+}
+.progress-score {
+  font-size: 0.88em;
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+.task-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border-left: 5px solid var(--blue-500);
+}
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.task-title {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+.expert-timer {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-weight: 600;
+  font-size: 0.95em;
+  color: var(--blue-700);
+  white-space: nowrap;
+}
+.expert-timer.warning { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+.expert-timer.danger { background: var(--red-100); border-color: #fca5a5; color: var(--red-600); }
+.customer-intro {
+  background: var(--gray-50);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-style: italic;
+  color: var(--gray-600);
+  font-size: 0.95em;
+  border-left: 3px solid var(--gray-400);
+}
+.customer-intro strong { color: var(--gray-800); font-style: normal; }
+.task-text {
+  font-size: 1.05em;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  color: var(--gray-800);
+}
+.given-box {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.98em;
+  margin-bottom: 20px;
+}
+.input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.input-row label {
+  font-weight: 600;
+  color: var(--blue-700);
+  min-width: 70px;
+}
+.input-row input[type="number"] {
+  flex: 1;
+  min-width: 140px;
+  padding: 10px 14px;
+  font-size: 1.05em;
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-row input[type="number"]:focus { border-color: var(--blue-500); }
+.input-row select {
+  padding: 10px 14px;
+  font-size: 1.05em;
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  outline: none;
+  min-width: 90px;
+}
+.input-row select:focus { border-color: var(--blue-500); }
+.btn-submit { padding: 10px 28px; font-size: 1.05em; }
+.hints-area { margin-top: 8px; }
+.hint-buttons { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.btn-hint {
+  padding: 8px 18px;
+  font-size: 0.92em;
+  background: white;
+  border: 2px solid var(--blue-500);
+  color: var(--blue-500);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-hint:hover { background: var(--blue-50); }
+.btn-hint:disabled { border-color: var(--gray-400); color: var(--gray-400); cursor: not-allowed; background: var(--gray-100); }
+.hint-text {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-top: 8px;
+  font-size: 0.98em;
+  color: #92400e;
+  display: none;
+}
+.hint-text.visible { display: block; }
+.feedback-inline {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 1.02em;
+  font-weight: 500;
+  display: none;
+}
+.feedback-inline.success {
+  display: block;
+  background: var(--green-100);
+  border: 1px solid #86efac;
+  color: #15803d;
+}
+.feedback-inline.unit-error {
+  display: block;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+  align-items: flex-start;
+  justify-content: center;
+}
+.modal-overlay.visible { display: flex; }
+.modal-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 700px;
+  width: 100%;
+  margin: 40px auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  border-top: 5px solid var(--red-600);
+}
+.modal-card h2 { color: var(--red-600); margin-bottom: 8px; font-size: 1.3em; }
+.modal-subtitle { color: var(--gray-600); margin-bottom: 20px; font-size: 0.95em; }
+.solution-steps {
+  background: var(--gray-50);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.solution-step {
+  padding: 6px 0;
+  font-size: 1.05em;
+  line-height: 1.7;
+  border-bottom: 1px dotted var(--gray-200);
+  font-family: 'Courier New', monospace;
+}
+.solution-step:last-child { border-bottom: none; }
+.solution-step.result {
+  font-weight: 700;
+  color: var(--blue-700);
+  font-size: 1.1em;
+  border-bottom: none;
+  margin-top: 6px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.countdown-text { font-weight: 600; color: var(--gray-600); font-size: 1.02em; }
+#endScreen { min-height: 100vh; display: none; padding: 40px 20px; }
+#endScreen.visible { display: block; }
+.end-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+.end-card h1 { color: var(--blue-900); margin-bottom: 8px; font-size: 1.5em; }
+.end-score { font-size: 2.2em; font-weight: 700; color: var(--blue-500); margin: 16px 0; }
+.end-rating { font-size: 1.15em; color: var(--gray-600); margin-bottom: 24px; }
+.end-section { margin-bottom: 20px; }
+.end-section h3 { color: var(--blue-700); margin-bottom: 10px; font-size: 1.05em; }
+.error-item {
+  background: var(--red-100);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+  font-size: 0.98em;
+}
+.error-item strong { color: var(--red-600); }
+.error-item .correct-answer { color: var(--blue-700); font-weight: 600; }
+.hint-summary { background: var(--blue-50); border-radius: 8px; padding: 12px 16px; font-size: 1em; }
+.bonus-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 700px;
+  margin: 60px auto;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  border-left: 5px solid #f59e0b;
+}
+.bonus-card h2 { color: #b45309; margin-bottom: 16px; }
+.bonus-card p { margin-bottom: 16px; font-size: 1.05em; line-height: 1.7; }
+.bonus-card textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  font-size: 1.02em;
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 8px;
+}
+.bonus-note { font-size: 0.88em; color: var(--gray-600); margin-bottom: 20px; font-style: italic; }
+.btn-restart {
+  margin-top: 20px;
+  background: var(--gray-200);
+  color: var(--gray-800);
+  padding: 10px 24px;
+  font-size: 0.95em;
+}
+.btn-restart:hover { background: var(--gray-400); color: white; }
+.hidden { display: none !important; }
+@media (max-width: 600px) {
+  .container { padding: 12px; }
+  .task-card { padding: 20px; }
+  .modal-card { padding: 20px; }
+  #startScreen h1 { font-size: 1.5em; }
+  .start-card { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div id="startScreen">
+  <h1>Tag 2 &ndash; Ingenieurbüro für Kondensatortechnik</h1>
+  <p class="subtitle">Physik GK 11 &ndash; Kapazität und Feldstärke des Plattenkondensators</p>
+  <div class="start-card">
+    <p>Willkommen zurück! Deine Kunden von letzter Woche haben <strong>Folgeaufträge</strong>. Die Ergebnisse aus Tag 1 kannst du als bekannt voraussetzen &ndash; sie stehen in den Aufgaben als &bdquo;Gegeben&ldquo;.</p>
+    <p>Heute warten <strong>19 Aufträge</strong> auf dich. Bis zu <strong>2 Hinweise</strong> pro Aufgabe helfen dir weiter.</p>
+    <label class="expert-toggle" id="expertLabel">
+      <input type="checkbox" id="expertCheck">
+      <div class="et-text">
+        <strong>Expertenmodus</strong>
+        <span>60-Sekunden-Timer pro Aufgabe &amp; Bonusaufgabe am Ende</span>
+      </div>
+    </label>
+    <button class="btn btn-primary" onclick="startGame()">Aufträge starten</button>
+  </div>
+</div>
+
+<div id="gameScreen" class="container hidden">
+  <div class="progress-bar-wrap">
+    <span class="progress-label" id="progressLabel">Auftrag 1 / 19</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:5%"></div></div>
+    <span class="progress-score" id="progressScore"></span>
+  </div>
+  <div class="task-card" id="taskCard">
+    <div class="task-header">
+      <div class="task-title" id="taskTitle"></div>
+      <div class="expert-timer hidden" id="expertTimer">60 s</div>
+    </div>
+    <div class="customer-intro" id="customerIntro"></div>
+    <div class="task-text" id="taskText"></div>
+    <div class="given-box" id="givenBox"></div>
+    <div class="input-row">
+      <label for="answerInput">Ergebnis:</label>
+      <input type="number" id="answerInput" step="any" placeholder="Zahlenwert">
+      <select id="unitSelect"></select>
+      <button class="btn btn-primary btn-submit" id="submitBtn" onclick="submitAnswer()">Prüfen</button>
+    </div>
+    <div class="hints-area">
+      <div class="hint-buttons">
+        <button class="btn-hint" id="hintBtn1" onclick="showHint(1)">Hinweis 1</button>
+        <button class="btn-hint" id="hintBtn2" onclick="showHint(2)">Hinweis 2</button>
+      </div>
+      <div class="hint-text" id="hintText1"></div>
+      <div class="hint-text" id="hintText2"></div>
+    </div>
+    <div class="feedback-inline" id="feedbackInline"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="solutionModal">
+  <div class="modal-card">
+    <h2>Leider nicht korrekt</h2>
+    <p class="modal-subtitle" id="modalSubtitle">Hier ist der vollständige Lösungsweg:</p>
+    <div class="solution-steps" id="solutionSteps"></div>
+    <div class="modal-footer">
+      <span class="countdown-text" id="countdownText">Weiter in 10 Sekunden...</span>
+      <button class="btn btn-primary" id="continueBtn" disabled onclick="nextTask()">Weiter</button>
+    </div>
+  </div>
+</div>
+
+<div id="endScreen">
+  <div class="end-card">
+    <h1>Auswertung &ndash; Tag 2</h1>
+    <p style="color:var(--gray-600)">Dein zweiter Arbeitstag im Ingenieurbüro ist abgeschlossen.</p>
+    <div class="end-score" id="endScore"></div>
+    <div class="end-rating" id="endRating"></div>
+    <div class="end-section" id="endErrors"></div>
+    <div class="end-section">
+      <div class="hint-summary" id="endHints"></div>
+    </div>
+    <button class="btn btn-primary btn-restart" onclick="location.reload()">Nochmal spielen</button>
+  </div>
+</div>
+
+<div id="bonusScreen" class="container hidden">
+  <div class="bonus-card">
+    <h2>Bonusaufgabe (Expertenmodus)</h2>
+    <p>Ein geladener Kondensator wird von der Spannungsquelle getrennt, dann werden die Platten zusammengeschoben. Im anderen Fall bleibt die Quelle angeschlossen.</p>
+    <p><strong>Erkläre den Unterschied:</strong> Warum bleibt die Feldstärke E im ersten Fall konstant, während sie sich im zweiten Fall verdoppelt? Nutze die Formeln und überlege, welche Größe jeweils konstant bleibt.</p>
+    <textarea id="bonusAnswer" placeholder="Deine Erklärung..."></textarea>
+    <p class="bonus-note">Diese Aufgabe wird nicht automatisch ausgewertet &ndash; diskutiere deine Antwort in der Klasse.</p>
+    <button class="btn btn-primary" onclick="showEndScreen()">Zur Auswertung</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 19;
+const TASKS = [
+  // === AUFGABE 1c ===
+  {
+    title: "Auftrag 1 &ndash; Spannung bei halber Ladung",
+    customer: "Herr Weber, Ladegeräte GmbH",
+    customerIntro: "Der Kondensator aus deinem letzten Auftrag (C = 40 nF) war auf 150 V geladen. Jetzt ist die Hälfte der Ladung abgeflossen.",
+    text: "Die ursprüngliche Ladung betrug Q = 6,0 &micro;C. Nach dem Abfließen ist nur noch die Hälfte vorhanden. Welche Spannung liegt jetzt noch am Kondensator an?",
+    given: "C = 40 nF &emsp; Q = 6,0 &micro;C &emsp; Q' = Q/2",
+    answerSI: 75,
+    primaryValue: 75, primaryUnit: "V",
+    units: ["mV", "V", "kV"], unitKeys: ["mV", "V", "kV"],
+    hints: [
+      "Die neue Ladung ist Q' = Q/2 = 3,0 &micro;C. Verwende <strong>U = Q / C</strong>.",
+      "U' = 3,0 &middot; 10⁻&#8310; C / 40 &middot; 10⁻&#8313; F = ?"
+    ],
+    solutionSteps: [
+      "Q' = Q / 2 = 6,0 &micro;C / 2 = 3,0 &micro;C = 3,0 &middot; 10⁻&#8310; C",
+      "Formel: U = Q / C",
+      "U' = 3,0 &middot; 10⁻&#8310; C / 40 &middot; 10⁻&#8313; F",
+      "res:U' = 75 V"
+    ],
+    successMsg: "Richtig! Halbe Ladung bedeutet halbe Spannung &ndash; logisch bei konstantem C."
+  },
+  // === AUFGABE 2b ===
+  {
+    title: "Auftrag 2 &ndash; Spannung für doppelte Feldstärke",
+    customer: "Frau Schmidt, Drucktechnik AG",
+    customerIntro: "Die Feldstärke unserer Druckmaschine (E = 30 kV/m bei d = 3,0 cm) soll verdoppelt werden &ndash; bei gleichem Plattenabstand.",
+    text: "Auf welche Spannung muss umgeschaltet werden, damit sich die Feldstärke verdoppelt?",
+    given: "E = 30 kV/m &emsp; d = 3,0 cm &emsp; E' = 2 &middot; E",
+    answerSI: 1800,
+    primaryValue: 1800, primaryUnit: "V",
+    units: ["V", "kV"], unitKeys: ["V", "kV"],
+    hints: [
+      "Die neue Feldstärke ist E' = 60 kV/m. Verwende <strong>U = E &middot; d</strong>.",
+      "U' = 60 000 V/m &middot; 0,03 m = ?"
+    ],
+    solutionSteps: [
+      "E' = 2 &middot; 30 kV/m = 60 kV/m = 60 000 V/m",
+      "Formel: U = E &middot; d",
+      "U' = 60 000 V/m &middot; 0,03 m",
+      "res:U' = 1800 V"
+    ],
+    successMsg: "Genau! Doppelte Feldstärke bei gleichem Abstand erfordert doppelte Spannung."
+  },
+  // === AUFGABE 2c ===
+  {
+    title: "Auftrag 3 &ndash; Abstand für doppelte Feldstärke",
+    customer: "Frau Schmidt, Drucktechnik AG",
+    customerIntro: "Alternativ zur Spannungserhöhung: Wir könnten auch den Plattenabstand ändern, um bei U = 900 V die doppelte Feldstärke zu erreichen.",
+    text: "Bei welchem Plattenabstand d' hätte man bei der ursprünglichen Spannung U = 900 V ebenfalls die doppelte Feldstärke E' = 60 kV/m?",
+    given: "U = 900 V &emsp; E' = 60 kV/m",
+    answerSI: 0.015,
+    primaryValue: 1.5, primaryUnit: "cm",
+    units: ["mm", "cm", "m"], unitKeys: ["mm", "cm", "m"],
+    hints: [
+      "Stelle um: E = U/d &ensp;&rarr;&ensp; <strong>d = U / E</strong>",
+      "d' = 900 V / 60 000 V/m = ?"
+    ],
+    solutionSteps: [
+      "E' = 60 kV/m = 60 000 V/m, &ensp; U = 900 V",
+      "d' = U / E' = 900 V / 60 000 V/m",
+      "d' = 0,015 m",
+      "res:d' = 1,5 cm"
+    ],
+    successMsg: "Perfekt! Halber Abstand ergibt doppelte Feldstärke &ndash; beides führt zum Ziel."
+  },
+  // === AUFGABE 3b ===
+  {
+    title: "Auftrag 4 &ndash; Spannung für bestimmte Ladung",
+    customer: "Dr. Yilmaz, SensorTech Startup",
+    customerIntro: "Die Kapazität unseres Prototyps hast du letzte Woche berechnet: C = 177 pF. Jetzt wollen wir eine Ladung von Q = 1,0 &micro;C speichern.",
+    text: "Welche Spannung muss angelegt werden, damit eine Ladung von Q = 1,0 &micro;C gespeichert wird?",
+    given: "C = 177 pF &emsp; Q = 1,0 &micro;C",
+    answerSI: 5650,
+    primaryValue: 5650, primaryUnit: "V",
+    units: ["V", "kV"], unitKeys: ["V", "kV"],
+    hints: [
+      "Verwende <strong>U = Q / C</strong>.",
+      "U = 1,0 &middot; 10⁻&#8310; C / 177 &middot; 10⁻&sup1;&sup2; F = ?"
+    ],
+    solutionSteps: [
+      "Gegeben: C = 177 pF = 177 &middot; 10⁻&sup1;&sup2; F, &ensp; Q = 1,0 &micro;C = 1,0 &middot; 10⁻&#8310; C",
+      "Formel: U = Q / C",
+      "U = 1,0 &middot; 10⁻&#8310; / 177 &middot; 10⁻&sup1;&sup2;",
+      "res:U &asymp; 5650 V &asymp; 5,65 kV"
+    ],
+    successMsg: "Korrekt! Eine hohe Spannung &ndash; man nähert sich der Durchschlagsfeldstärke von Luft."
+  },
+  // === AUFGABE 3c ===
+  {
+    title: "Auftrag 5 &ndash; Feldstärke am Sensor",
+    customer: "Dr. Yilmaz, SensorTech Startup",
+    customerIntro: "Bei der Spannung von etwa 5650 V aus dem letzten Auftrag: Wie groß ist die Feldstärke im Kondensator?",
+    text: "Berechne die elektrische Feldstärke bei U &asymp; 5650 V und dem Plattenabstand d = 2,0 mm.",
+    given: "U &asymp; 5650 V &emsp; d = 2,0 mm",
+    answerSI: 2825000,
+    primaryValue: 2.83, primaryUnit: "MV/m",
+    units: ["kV/m", "MV/m"], unitKeys: ["kV/m", "MV/m"],
+    hints: [
+      "Verwende <strong>E = U / d</strong>.",
+      "E = 5650 V / 0,002 m = ?"
+    ],
+    solutionSteps: [
+      "Gegeben: U &asymp; 5650 V, &ensp; d = 2,0 mm = 0,002 m",
+      "E = U / d = 5650 / 0,002",
+      "E = 2 825 000 V/m",
+      "res:E &asymp; 2,83 MV/m"
+    ],
+    successMsg: "Richtig! Bei ca. 3 MV/m kommt es in Luft zum Durchschlag &ndash; hier ist man schon nah dran."
+  },
+  // === AUFGABE 4b ===
+  {
+    title: "Auftrag 6 &ndash; Gespeicherte Ladung",
+    customer: "Frau Berger, ElektronikParts AG",
+    customerIntro: "Die Kapazität unseres Kondensators mit Dielektrikum hast du berechnet: C = 531 pF. Er wird auf U = 500 V aufgeladen.",
+    text: "Welche Ladung Q speichert der Kondensator?",
+    given: "C = 531 pF &emsp; U = 500 V",
+    answerSI: 265.5e-9,
+    primaryValue: 266, primaryUnit: "nC",
+    units: ["nC", "&micro;C", "mC"], unitKeys: ["nC", "uC", "mC"],
+    hints: [
+      "Verwende <strong>Q = C &middot; U</strong>.",
+      "Q = 531 &middot; 10⁻&sup1;&sup2; F &middot; 500 V = ?"
+    ],
+    solutionSteps: [
+      "Gegeben: C = 531 pF = 531 &middot; 10⁻&sup1;&sup2; F, &ensp; U = 500 V",
+      "Q = C &middot; U = 531 &middot; 10⁻&sup1;&sup2; &middot; 500",
+      "Q = 265 500 &middot; 10⁻&sup1;&sup2; C &asymp; 266 &middot; 10⁻&#8313; C",
+      "res:Q &asymp; 266 nC"
+    ],
+    successMsg: "Sehr gut! Die Ladung ist berechnet &ndash; weiter zum nächsten Auftrag."
+  },
+  // === AUFGABE 4c ===
+  {
+    title: "Auftrag 7 &ndash; Feldstärke mit Dielektrikum",
+    customer: "Frau Berger, ElektronikParts AG",
+    customerIntro: "Berechne nun die Feldstärke zwischen den Platten unseres Kondensators.",
+    text: "Der Kondensator hat Plattenabstand d = 1,0 mm und liegt an U = 500 V. Wie groß ist die elektrische Feldstärke E?",
+    given: "U = 500 V &emsp; d = 1,0 mm",
+    answerSI: 500000,
+    primaryValue: 500, primaryUnit: "kV/m",
+    units: ["V/m", "kV/m", "MV/m"], unitKeys: ["V/m", "kV/m", "MV/m"],
+    hints: [
+      "Verwende <strong>E = U / d</strong>.",
+      "E = 500 V / 0,001 m = ?"
+    ],
+    solutionSteps: [
+      "Gegeben: U = 500 V, &ensp; d = 1,0 mm = 0,001 m",
+      "E = U / d = 500 / 0,001",
+      "res:E = 500 000 V/m = 500 kV/m"
+    ],
+    successMsg: "Korrekt! Beachte: E = U/d hängt nicht vom Dielektrikum ab."
+  },
+  // === AUFGABE 4d ===
+  {
+    title: "Auftrag 8 &ndash; Vergleich ohne Dielektrikum",
+    customer: "Frau Berger, ElektronikParts AG",
+    customerIntro: "Zum Vergleich: Wie groß wäre die Kapazität des identischen Kondensators ohne Dielektrikum &ndash; also nur mit Luft?",
+    text: "Berechne die Kapazität bei gleichen Abmessungen (A = 150 cm&sup2;, d = 1,0 mm), aber mit Luft (&epsilon;<sub>r</sub> = 1) statt Kunststoff.",
+    given: "A = 150 cm&sup2; &emsp; d = 1,0 mm &emsp; &epsilon;<sub>r</sub> = 1",
+    answerSI: 132.75e-12,
+    primaryValue: 133, primaryUnit: "pF",
+    units: ["pF", "nF", "&micro;F"], unitKeys: ["pF", "nF", "uF"],
+    hints: [
+      "Verwende <strong>C = &epsilon;&#8320; &middot; &epsilon;<sub>r</sub> &middot; A / d</strong> mit &epsilon;<sub>r</sub> = 1.",
+      "C = 8,85 &middot; 10⁻&sup1;&sup2; &middot; 1 &middot; 0,015 / 0,001 = ?"
+    ],
+    solutionSteps: [
+      "Gegeben: A = 0,015 m&sup2;, &ensp; d = 0,001 m, &ensp; &epsilon;<sub>r</sub> = 1",
+      "C = &epsilon;&#8320; &middot; 1 &middot; A / d = 8,85 &middot; 10⁻&sup1;&sup2; &middot; 0,015 / 0,001",
+      "C = 8,85 &middot; 10⁻&sup1;&sup2; &middot; 15 = 132,75 &middot; 10⁻&sup1;&sup2; F",
+      "res:C &asymp; 133 pF (Faktor 4 kleiner als mit Dielektrikum!)"
+    ],
+    successMsg: "Genau! Ohne Dielektrikum ist die Kapazität um den Faktor &epsilon;<sub>r</sub> = 4 kleiner."
+  },
+  // === AUFGABE 5b ===
+  {
+    title: "Auftrag 9 &ndash; Plattenabstand für vierfache Kapazität",
+    customer: "Herr Nowak, CeramCap GmbH",
+    customerIntro: "Letzte Woche hast du die Plattenfläche berechnet. Nun die Frage: Wie weit müssten die Platten zusammen, um die vierfache Kapazität zu bekommen?",
+    text: "Bei gleicher Fläche und gleichem Dielektrikum (&epsilon;<sub>r</sub> = 8,0): Auf welchen Plattenabstand d' müsste man die Platten zusammenschieben, um C' = 4 &middot; C zu erhalten?",
+    given: "d = 0,5 mm &emsp; C' = 4 &middot; C &emsp; A und &epsilon;<sub>r</sub> bleiben gleich",
+    answerSI: 0.000125,
+    primaryValue: 0.125, primaryUnit: "mm",
+    units: ["mm", "cm", "m"], unitKeys: ["mm", "cm", "m"],
+    hints: [
+      "C ist umgekehrt proportional zu d: <strong>C ~ 1/d</strong>. Wenn C sich vervierfacht...",
+      "C' = 4C &ensp;&rarr;&ensp; d' = d / 4 = 0,5 mm / 4 = ?"
+    ],
+    solutionSteps: [
+      "C ~ 1/d &ensp;&rarr;&ensp; C' = 4C bedeutet d' = d / 4",
+      "d' = 0,5 mm / 4",
+      "res:d' = 0,125 mm"
+    ],
+    successMsg: "Richtig! Ein Viertel des Abstands ergibt die vierfache Kapazität."
+  },
+  // === AUFGABE 6a ===
+  {
+    title: "Auftrag 10 &ndash; Ladung im Ausgangszustand",
+    customer: "Prof. Richter, Technische Universität",
+    customerIntro: "Letzte Woche hast du die neue Spannung nach dem Zusammenschieben berechnet. Heute brauchen wir zuerst die gespeicherte Ladung im Ausgangszustand.",
+    text: "Ein luftgefüllter Plattenkondensator (A = 400 cm&sup2;, d = 4,0 mm) wird auf U = 2000 V aufgeladen. Berechne die gespeicherte Ladung Q.",
+    given: "A = 400 cm&sup2; &emsp; d = 4,0 mm &emsp; U = 2000 V &emsp; &epsilon;<sub>r</sub> = 1",
+    answerSI: 177e-9,
+    primaryValue: 177, primaryUnit: "nC",
+    units: ["nC", "&micro;C", "mC"], unitKeys: ["nC", "uC", "mC"],
+    hints: [
+      "Berechne zuerst <strong>C = &epsilon;&#8320; &middot; A / d</strong>, dann <strong>Q = C &middot; U</strong>.",
+      "C = 8,85 &middot; 10⁻&sup1;&sup2; &middot; 0,04 / 0,004 = 88,5 pF &ensp;&rarr;&ensp; Q = 88,5 pF &middot; 2000 V"
+    ],
+    solutionSteps: [
+      "C = &epsilon;&#8320; &middot; A / d = 8,85 &middot; 10⁻&sup1;&sup2; &middot; 0,04 / 0,004 = 88,5 pF",
+      "Q = C &middot; U = 88,5 &middot; 10⁻&sup1;&sup2; &middot; 2000",
+      "Q = 177 000 &middot; 10⁻&sup1;&sup2; C = 177 &middot; 10⁻&#8313; C",
+      "res:Q = 177 nC"
+    ],
+    successMsg: "Korrekt! Diese Ladung brauchen wir gleich für den nächsten Vergleich."
+  },
+  // === AUFGABE 6c ===
+  {
+    title: "Auftrag 11 &ndash; Quelle bleibt angeschlossen",
+    customer: "Prof. Richter, Technische Universität",
+    customerIntro: "Letztes Mal hast du den Fall &bdquo;Quelle getrennt&ldquo; analysiert (U' = 1000 V). Jetzt der Vergleich: Die Quelle bleibt angeschlossen!",
+    text: "Die Spannungsquelle bleibt angeschlossen (U = 2000 V = const.), die Platten werden auf d' = 2,0 mm zusammengeschoben. Wie groß ist die neue Feldstärke E'?",
+    given: "U = 2000 V (konstant) &emsp; d' = 2,0 mm",
+    answerSI: 1000000,
+    primaryValue: 1, primaryUnit: "MV/m",
+    units: ["kV/m", "MV/m"], unitKeys: ["kV/m", "MV/m"],
+    hints: [
+      "Bei angeschlossener Quelle bleibt <strong>U konstant</strong>. Verwende E = U / d.",
+      "E' = 2000 V / 0,002 m = ?"
+    ],
+    solutionSteps: [
+      "U = 2000 V (konstant, Quelle angeschlossen), &ensp; d' = 0,002 m",
+      "E' = U / d' = 2000 V / 0,002 m",
+      "res:E' = 1 000 000 V/m = 1 MV/m (verdoppelt!)"
+    ],
+    successMsg: "Genau! Bei angeschlossener Quelle verdoppelt sich E, weil U konstant bleibt und d halbiert wird."
+  },
+  // === AUFGABE 7b ===
+  {
+    title: "Auftrag 12 &ndash; Feldstärke im Steuergerät",
+    customer: "Frau Torres, AutoTech Zulieferer",
+    customerIntro: "Die Kapazität des Steuergerät-Kondensators hast du berechnet: C &asymp; 2,21 nF. Er wird auf U = 12 V aufgeladen.",
+    text: "Berechne die elektrische Feldstärke zwischen den Platten (Plattenabstand d = 0,05 mm).",
+    given: "U = 12 V &emsp; d = 0,05 mm",
+    answerSI: 240000,
+    primaryValue: 240, primaryUnit: "kV/m",
+    units: ["V/m", "kV/m", "MV/m"], unitKeys: ["V/m", "kV/m", "MV/m"],
+    hints: [
+      "Verwende <strong>E = U / d</strong>.",
+      "E = 12 V / (5 &middot; 10⁻&#8309; m) = ?"
+    ],
+    solutionSteps: [
+      "Gegeben: U = 12 V, &ensp; d = 0,05 mm = 5 &middot; 10⁻&#8309; m",
+      "E = U / d = 12 / (5 &middot; 10⁻&#8309;)",
+      "res:E = 240 000 V/m = 240 kV/m"
+    ],
+    successMsg: "Richtig! Trotz nur 12 V entsteht bei diesem winzigen Abstand eine hohe Feldstärke."
+  },
+  // === AUFGABE 7c ===
+  {
+    title: "Auftrag 13 &ndash; Neues Dielektrikum",
+    customer: "Frau Torres, AutoTech Zulieferer",
+    customerIntro: "Das Dielektrikum (&epsilon;<sub>r</sub> = 25) wird durch ein Material mit &epsilon;<sub>r</sub>' = 50 ersetzt. Die Spannung bleibt bei U = 12 V.",
+    text: "Wie groß ist die neue Kapazität C' des Kondensators? (A = 5,0 cm&sup2;, d = 0,05 mm)",
+    given: "A = 5,0 cm&sup2; &emsp; d = 0,05 mm &emsp; &epsilon;<sub>r</sub>' = 50 &emsp; U = 12 V",
+    answerSI: 4.425e-9,
+    primaryValue: 4.43, primaryUnit: "nF",
+    units: ["pF", "nF", "&micro;F"], unitKeys: ["pF", "nF", "uF"],
+    hints: [
+      "C ist proportional zu &epsilon;<sub>r</sub>: Verdoppeltes &epsilon;<sub>r</sub> &rarr; verdoppeltes C.",
+      "C' = 2 &middot; C = 2 &middot; 2,21 nF = ? &ensp;(oder rechne mit der vollen Formel)"
+    ],
+    solutionSteps: [
+      "C ~ &epsilon;<sub>r</sub> &ensp;&rarr;&ensp; &epsilon;<sub>r</sub> verdoppelt &rarr; C verdoppelt",
+      "C' = 2 &middot; 2,21 nF = 4,43 nF",
+      "(Kontrolle: C' = 8,85 &middot; 10⁻&sup1;&sup2; &middot; 50 &middot; 5 &middot; 10⁻&#8308; / 5 &middot; 10⁻&#8309; = 4425 pF)",
+      "res:C' &asymp; 4,43 nF"
+    ],
+    successMsg: "Korrekt! Wichtig: E = U/d bleibt trotzdem unverändert bei 240 kV/m!"
+  },
+  // === AUFGABE 8a ===
+  {
+    title: "Auftrag 14 &ndash; Spannung aus Feldstärke",
+    customer: "Herr Krause, Forschungsinstitut",
+    customerIntro: "Wir haben die Feldstärke in unserem Kondensator gemessen und brauchen daraus die anliegende Spannung.",
+    text: "Ein luftgefüllter Plattenkondensator (quadratische Platten, a = 10 cm, Plattenabstand d = 2,0 mm) hat eine gemessene Feldstärke von E = 100 kV/m. Welche Spannung liegt an?",
+    given: "E = 100 kV/m &emsp; d = 2,0 mm",
+    answerSI: 200,
+    primaryValue: 200, primaryUnit: "V",
+    units: ["mV", "V", "kV"], unitKeys: ["mV", "V", "kV"],
+    hints: [
+      "Stelle um: <strong>U = E &middot; d</strong>.",
+      "U = 100 000 V/m &middot; 0,002 m = ?"
+    ],
+    solutionSteps: [
+      "Gegeben: E = 100 kV/m = 100 000 V/m, &ensp; d = 0,002 m",
+      "U = E &middot; d = 100 000 &middot; 0,002",
+      "res:U = 200 V"
+    ],
+    successMsg: "Genau! Von der Feldstärke zur Spannung &ndash; einfach umgestellt."
+  },
+  // === AUFGABE 8b ===
+  {
+    title: "Auftrag 15 &ndash; Gespeicherte Ladung (mehrstufig)",
+    customer: "Herr Krause, Forschungsinstitut",
+    customerIntro: "Jetzt brauchen wir die gespeicherte Ladung des Kondensators bei U = 200 V.",
+    text: "Berechne die Ladung Q des luftgefüllten Kondensators (quadratische Platten a = 10 cm, d = 2,0 mm) bei U = 200 V.",
+    given: "a = 10 cm &emsp; d = 2,0 mm &emsp; U = 200 V &emsp; &epsilon;<sub>r</sub> = 1",
+    answerSI: 8.85e-9,
+    primaryValue: 8.85, primaryUnit: "nC",
+    units: ["nC", "&micro;C", "mC"], unitKeys: ["nC", "uC", "mC"],
+    hints: [
+      "Zuerst <strong>C = &epsilon;&#8320; &middot; A / d</strong> mit A = a&sup2;, dann <strong>Q = C &middot; U</strong>.",
+      "A = 0,01 m&sup2; &ensp;&rarr;&ensp; C = 8,85 &middot; 10⁻&sup1;&sup2; &middot; 0,01 / 0,002 = 44,25 pF &ensp;&rarr;&ensp; Q = C &middot; 200 V"
+    ],
+    solutionSteps: [
+      "A = (0,10 m)&sup2; = 0,01 m&sup2;",
+      "C = &epsilon;&#8320; &middot; A / d = 8,85 &middot; 10⁻&sup1;&sup2; &middot; 0,01 / 0,002 = 44,25 pF",
+      "Q = C &middot; U = 44,25 &middot; 10⁻&sup1;&sup2; &middot; 200 = 8850 &middot; 10⁻&sup1;&sup2; C",
+      "res:Q = 8,85 nC"
+    ],
+    successMsg: "Perfekt! Mehrstufige Berechnung sauber gelöst."
+  },
+  // === AUFGABE 8c ===
+  {
+    title: "Auftrag 16 &ndash; Verdoppelter Abstand",
+    customer: "Herr Krause, Forschungsinstitut",
+    customerIntro: "Der Plattenabstand wird auf d' = 4,0 mm verdoppelt &ndash; die Spannung bleibt bei U = 200 V (Quelle angeschlossen).",
+    text: "Wie groß ist die neue gespeicherte Ladung Q'?",
+    given: "a = 10 cm &emsp; d' = 4,0 mm &emsp; U = 200 V (konstant) &emsp; &epsilon;<sub>r</sub> = 1",
+    answerSI: 4.42e-9,
+    primaryValue: 4.42, primaryUnit: "nC",
+    units: ["nC", "&micro;C", "mC"], unitKeys: ["nC", "uC", "mC"],
+    hints: [
+      "Berechne zuerst <strong>C' = &epsilon;&#8320; &middot; A / d'</strong>, dann <strong>Q' = C' &middot; U</strong>.",
+      "C' = 8,85 &middot; 10⁻&sup1;&sup2; &middot; 0,01 / 0,004 = 22,1 pF &ensp;&rarr;&ensp; Q' = 22,1 pF &middot; 200 V"
+    ],
+    solutionSteps: [
+      "C' = &epsilon;&#8320; &middot; A / d' = 8,85 &middot; 10⁻&sup1;&sup2; &middot; 0,01 / 0,004 = 22,1 pF",
+      "Q' = C' &middot; U = 22,1 &middot; 10⁻&sup1;&sup2; &middot; 200",
+      "Q' = 4420 &middot; 10⁻&sup1;&sup2; C",
+      "res:Q' &asymp; 4,42 nC (halbiert gegenüber vorher!)"
+    ],
+    successMsg: "Richtig! Bei konstantem U und verdoppeltem d halbieren sich C und Q."
+  },
+  // === AUFGABE 10b ===
+  {
+    title: "Auftrag 17 &ndash; Feldstärke bei voller Ladung",
+    customer: "Herr Park, TeleConnect GmbH",
+    customerIntro: "Letzte Woche hast du die Ladung unseres Filterkondensators berechnet. Jetzt brauchen wir die Feldstärke.",
+    text: "Der Kondensator (d = 1,0 mm) ist vollständig auf U&#8320; = 200 V aufgeladen. Wie groß ist die elektrische Feldstärke E?",
+    given: "U&#8320; = 200 V &emsp; d = 1,0 mm",
+    answerSI: 200000,
+    primaryValue: 200, primaryUnit: "kV/m",
+    units: ["V/m", "kV/m", "MV/m"], unitKeys: ["V/m", "kV/m", "MV/m"],
+    hints: [
+      "Verwende <strong>E = U / d</strong>.",
+      "E = 200 V / 0,001 m = ?"
+    ],
+    solutionSteps: [
+      "Gegeben: U = 200 V, &ensp; d = 0,001 m",
+      "E = U / d = 200 / 0,001",
+      "res:E = 200 000 V/m = 200 kV/m"
+    ],
+    successMsg: "Korrekt! Die Feldstärke ist unabhängig von der Kapazität &ndash; nur U und d zählen."
+  },
+  // === AUFGABE 10d ===
+  {
+    title: "Auftrag 18 &ndash; Plattenabstand für doppelte Kapazität",
+    customer: "Herr Park, TeleConnect GmbH",
+    customerIntro: "Wir überlegen, die Kapazität des Filterkondensators (C &asymp; 221 pF, d = 1,0 mm) zu verdoppeln.",
+    text: "Bei welchem Plattenabstand d' hätte der Kondensator eine doppelt so große Kapazität?",
+    given: "d = 1,0 mm &emsp; C' = 2 &middot; C &emsp; A und &epsilon;<sub>r</sub> bleiben gleich",
+    answerSI: 0.0005,
+    primaryValue: 0.5, primaryUnit: "mm",
+    units: ["mm", "cm", "m"], unitKeys: ["mm", "cm", "m"],
+    hints: [
+      "<strong>C ~ 1/d</strong> &ensp;&rarr;&ensp; doppeltes C erfordert halbes d.",
+      "d' = d / 2 = 1,0 mm / 2 = ?"
+    ],
+    solutionSteps: [
+      "C ~ 1/d &ensp;&rarr;&ensp; C' = 2C &ensp;&rarr;&ensp; d' = d / 2",
+      "d' = 1,0 mm / 2",
+      "res:d' = 0,5 mm"
+    ],
+    successMsg: "Genau! Halber Abstand &ndash; doppelte Kapazität."
+  },
+  // === AUFGABE 10e ===
+  {
+    title: "Auftrag 19 &ndash; Zeitkonstante",
+    customer: "Herr Park, TeleConnect GmbH",
+    customerIntro: "Der Kondensator wird über einen Widerstand R = 100 k&Omega; entladen. Berechne die Zeitkonstante.",
+    text: "Berechne die Zeitkonstante &tau; = R &middot; C des Entladevorgangs (R = 100 k&Omega;, C &asymp; 221 pF).",
+    given: "R = 100 k&Omega; &emsp; C &asymp; 221 pF",
+    answerSI: 22.1e-6,
+    primaryValue: 22.1, primaryUnit: "&micro;s",
+    units: ["&micro;s", "ms", "s"], unitKeys: ["us", "ms", "s"],
+    hints: [
+      "Die Zeitkonstante ist <strong>&tau; = R &middot; C</strong>.",
+      "&tau; = 100 000 &Omega; &middot; 221 &middot; 10⁻&sup1;&sup2; F = ?"
+    ],
+    solutionSteps: [
+      "Gegeben: R = 100 k&Omega; = 100 000 &Omega;, &ensp; C = 221 pF = 221 &middot; 10⁻&sup1;&sup2; F",
+      "&tau; = R &middot; C = 100 000 &middot; 221 &middot; 10⁻&sup1;&sup2;",
+      "&tau; = 22 100 000 &middot; 10⁻&sup1;&sup2; s = 22,1 &middot; 10⁻&#8310; s",
+      "res:&tau; &asymp; 22,1 &micro;s"
+    ],
+    successMsg: "Perfekt! Nach &tau; ist der Strom auf ca. 37 % abgefallen &ndash; der Entladevorgang geht sehr schnell."
+  }
+];
+
+const UNIT_SI = {
+  "pF": 1e-12, "nF": 1e-9, "uF": 1e-6, "F": 1,
+  "V/m": 1, "kV/m": 1e3, "MV/m": 1e6,
+  "nC": 1e-9, "uC": 1e-6, "mC": 1e-3,
+  "cm2": 1e-4, "m2": 1,
+  "mV": 1e-3, "V": 1, "kV": 1e3,
+  "mm": 1e-3, "cm": 1e-2, "m": 1,
+  "us": 1e-6, "ms": 1e-3, "s": 1
+};
+
+let state = {
+  expert: false, current: 0, score: 0,
+  hintsUsed: 0, hintsThisTask: 0, results: [],
+  timerInterval: null, timerSeconds: 60,
+  countdownInterval: null, answered: false
+};
+
+function startGame() {
+  state.expert = document.getElementById('expertCheck').checked;
+  state.current = 0; state.score = 0;
+  state.hintsUsed = 0; state.results = [];
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('gameScreen').classList.remove('hidden');
+  loadTask();
+}
+
+function loadTask() {
+  const t = TASKS[state.current];
+  state.hintsThisTask = 0; state.answered = false;
+  document.getElementById('progressLabel').textContent = `Auftrag ${state.current + 1} / ${TOTAL}`;
+  document.getElementById('progressFill').style.width = ((state.current + 1) / TOTAL * 100) + '%';
+  document.getElementById('progressScore').textContent = `${state.score} richtig`;
+  document.getElementById('taskTitle').innerHTML = t.title;
+  document.getElementById('customerIntro').innerHTML = `<strong>${t.customer}:</strong> &bdquo;${t.customerIntro}&ldquo;`;
+  document.getElementById('taskText').innerHTML = t.text;
+  document.getElementById('givenBox').innerHTML = t.given;
+  const sel = document.getElementById('unitSelect');
+  sel.innerHTML = '';
+  for (let i = 0; i < t.units.length; i++) {
+    const opt = document.createElement('option');
+    opt.value = t.unitKeys[i];
+    opt.innerHTML = t.units[i];
+    sel.appendChild(opt);
+  }
+  document.getElementById('answerInput').value = '';
+  document.getElementById('answerInput').disabled = false;
+  document.getElementById('unitSelect').disabled = false;
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('hintBtn1').disabled = false;
+  document.getElementById('hintBtn2').disabled = true;
+  document.getElementById('hintText1').classList.remove('visible');
+  document.getElementById('hintText2').classList.remove('visible');
+  document.getElementById('hintText1').innerHTML = '';
+  document.getElementById('hintText2').innerHTML = '';
+  const fb = document.getElementById('feedbackInline');
+  fb.className = 'feedback-inline'; fb.style.display = 'none'; fb.innerHTML = '';
+  clearInterval(state.timerInterval);
+  const timerEl = document.getElementById('expertTimer');
+  if (state.expert) {
+    timerEl.classList.remove('hidden');
+    state.timerSeconds = 60;
+    timerEl.textContent = '60 s';
+    timerEl.className = 'expert-timer';
+    state.timerInterval = setInterval(tickTimer, 1000);
+  } else { timerEl.classList.add('hidden'); }
+  setTimeout(() => document.getElementById('answerInput').focus(), 100);
+}
+
+function tickTimer() {
+  state.timerSeconds--;
+  const el = document.getElementById('expertTimer');
+  el.textContent = state.timerSeconds + ' s';
+  if (state.timerSeconds <= 10) el.className = 'expert-timer danger';
+  else if (state.timerSeconds <= 20) el.className = 'expert-timer warning';
+  if (state.timerSeconds <= 0) {
+    clearInterval(state.timerInterval);
+    if (!state.answered) {
+      state.answered = true;
+      state.results.push({ correct: false, task: state.current, timeout: true });
+      disableInput(); showSolutionModal();
+    }
+  }
+}
+
+function showHint(n) {
+  const t = TASKS[state.current];
+  if (n === 1) {
+    document.getElementById('hintText1').innerHTML = t.hints[0];
+    document.getElementById('hintText1').classList.add('visible');
+    document.getElementById('hintBtn1').disabled = true;
+    document.getElementById('hintBtn2').disabled = false;
+    state.hintsUsed++; state.hintsThisTask++;
+  } else if (n === 2) {
+    document.getElementById('hintText2').innerHTML = t.hints[1];
+    document.getElementById('hintText2').classList.add('visible');
+    document.getElementById('hintBtn2').disabled = true;
+    state.hintsUsed++; state.hintsThisTask++;
+  }
+}
+
+function submitAnswer() {
+  if (state.answered) return;
+  const t = TASKS[state.current];
+  const raw = document.getElementById('answerInput').value.trim().replace(',', '.');
+  if (!raw) { document.getElementById('answerInput').focus(); return; }
+  const num = parseFloat(raw);
+  if (isNaN(num)) { document.getElementById('answerInput').focus(); return; }
+  const unitKey = document.getElementById('unitSelect').value;
+  const multiplier = UNIT_SI[unitKey];
+  const userSI = num * multiplier;
+  const tolerance = 0.04;
+  state.answered = true;
+  clearInterval(state.timerInterval);
+  const relError = Math.abs(userSI - t.answerSI) / Math.abs(t.answerSI);
+  if (relError < tolerance) {
+    state.score++;
+    state.results.push({ correct: true, task: state.current });
+    disableInput(); showSuccess(t.successMsg); return;
+  }
+  const numRelError = Math.abs(num - t.primaryValue) / Math.abs(t.primaryValue);
+  const expectedKey = t.primaryUnit
+    .replace('&micro;', 'u').replace('&sup2;', '2').replace(/&[a-z]+;/g, '').replace(';', '');
+  if (numRelError < tolerance && unitKey !== expectedKey) {
+    state.answered = false;
+    if (state.expert) { state.timerInterval = setInterval(tickTimer, 1000); }
+    const fb = document.getElementById('feedbackInline');
+    fb.className = 'feedback-inline unit-error'; fb.style.display = 'block';
+    fb.innerHTML = 'Rechenweg korrekt &ndash; aber prüfe die Einheit!';
+    return;
+  }
+  state.results.push({ correct: false, task: state.current });
+  disableInput(); showSolutionModal();
+}
+
+function disableInput() {
+  document.getElementById('answerInput').disabled = true;
+  document.getElementById('unitSelect').disabled = true;
+  document.getElementById('submitBtn').disabled = true;
+}
+
+function showSuccess(msg) {
+  const fb = document.getElementById('feedbackInline');
+  fb.className = 'feedback-inline success'; fb.style.display = 'block';
+  fb.innerHTML = msg;
+  setTimeout(() => nextTask(), 1800);
+}
+
+function showSolutionModal() {
+  const t = TASKS[state.current];
+  const modal = document.getElementById('solutionModal');
+  const stepsEl = document.getElementById('solutionSteps');
+  stepsEl.innerHTML = '';
+  t.solutionSteps.forEach(step => {
+    const div = document.createElement('div');
+    if (step.startsWith('res:')) {
+      div.className = 'solution-step result';
+      div.innerHTML = step.substring(4);
+    } else {
+      div.className = 'solution-step';
+      div.innerHTML = step;
+    }
+    stepsEl.appendChild(div);
+  });
+  const last = state.results[state.results.length - 1];
+  document.getElementById('modalSubtitle').textContent = (last && last.timeout)
+    ? 'Die Zeit ist abgelaufen. Hier ist der vollständige Lösungsweg:'
+    : 'Hier ist der vollständige Lösungsweg:';
+  let countdown = 10;
+  const countdownEl = document.getElementById('countdownText');
+  const continueBtn = document.getElementById('continueBtn');
+  continueBtn.disabled = true;
+  countdownEl.textContent = `Weiter in ${countdown} Sekunden...`;
+  modal.classList.add('visible');
+  clearInterval(state.countdownInterval);
+  state.countdownInterval = setInterval(() => {
+    countdown--;
+    if (countdown > 0) { countdownEl.textContent = `Weiter in ${countdown} Sekunden...`; }
+    else { countdownEl.textContent = ''; continueBtn.disabled = false; clearInterval(state.countdownInterval); }
+  }, 1000);
+}
+
+function nextTask() {
+  clearInterval(state.countdownInterval);
+  document.getElementById('solutionModal').classList.remove('visible');
+  state.current++;
+  if (state.current >= TOTAL) {
+    document.getElementById('gameScreen').classList.add('hidden');
+    if (state.expert) { document.getElementById('bonusScreen').classList.remove('hidden'); }
+    else { showEndScreen(); }
+    return;
+  }
+  loadTask();
+}
+
+function showEndScreen() {
+  document.getElementById('bonusScreen').classList.add('hidden');
+  document.getElementById('gameScreen').classList.add('hidden');
+  const endEl = document.getElementById('endScreen');
+  endEl.classList.add('visible');
+  document.getElementById('endScore').textContent = `${state.score} von ${TOTAL} Aufträgen korrekt`;
+  let r = '';
+  const pct = state.score / TOTAL;
+  if (pct >= 0.9) r = 'Hervorragend! Du beherrschst die Kondensator-Berechnungen souverän.';
+  else if (pct >= 0.7) r = 'Gut gemacht! Die meisten Aufträge hast du sicher gelöst.';
+  else if (pct >= 0.5) r = 'Ordentliche Leistung &ndash; an einigen Stellen gibt es noch Übungsbedarf.';
+  else r = 'Hier gibt es noch Übungsbedarf &ndash; wiederhole die Formeln und versuche es nochmal.';
+  document.getElementById('endRating').innerHTML = r;
+  const errorsEl = document.getElementById('endErrors');
+  const wrong = state.results.filter(x => !x.correct);
+  if (wrong.length > 0) {
+    let html = '<h3>Diese Aufträge solltest du nochmal anschauen:</h3>';
+    wrong.forEach(x => {
+      const t = TASKS[x.task];
+      const rs = t.solutionSteps.find(s => s.startsWith('res:'));
+      const ans = rs ? rs.substring(4) : '';
+      html += `<div class="error-item"><strong>${t.title}</strong><br>Korrekte Antwort: <span class="correct-answer">${ans}</span></div>`;
+    });
+    errorsEl.innerHTML = html;
+  } else {
+    errorsEl.innerHTML = '<h3 style="color:var(--green-600)">Alle Aufträge korrekt gelöst!</h3>';
+  }
+  document.getElementById('endHints').innerHTML = `Genutzte Hinweise insgesamt: <strong>${state.hintsUsed}</strong>`;
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    const modal = document.getElementById('solutionModal');
+    if (modal.classList.contains('visible')) {
+      if (!document.getElementById('continueBtn').disabled) nextTask();
+    } else if (!state.answered && !document.getElementById('gameScreen').classList.contains('hidden')) {
+      submitAnswer();
+    }
+  }
+});
+</script>
+</body>
+</html>
